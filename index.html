@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UP-PGH Blood Product Requisition Form (P-360040)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Liberation+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ================================
+       BASE & PAPER FORM TYPOGRAPHY
+       ================================ */
+    :root {
+      --paper-width: 8.5in;
+      --paper-min-height: 11in;
+      --ink: #111111;
+      --maroon: #7b1113;
+      --green: #014421;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #e5e7eb;
+      color: var(--ink);
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Official Paper Sheet */
+    .form-sheet {
+      width: 100%;
+      max-width: var(--paper-width);
+      min-height: var(--paper-min-height);
+      margin: 20px auto 40px auto;
+      background: #ffffff;
+      padding: 0.38in 0.5in 0.36in 0.5in;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.14);
+      border-radius: 4px;
+      font-family: 'Times New Roman', 'Liberation Serif', Georgia, serif;
+      font-size: 11px;
+      line-height: 1.24;
+      color: #000000;
+      position: relative;
+    }
+
+    /* Inline Form Inputs styled as official underline blanks */
+    .line-input,
+    .line-select {
+      font-family: 'Inter', Arial, sans-serif;
+      font-size: 10.5px;
+      font-weight: 500;
+      color: #0f172a;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid #000000;
+      border-radius: 0;
+      padding: 0 3px 1px 3px;
+      outline: none;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .line-input:focus,
+    .line-select:focus {
+      background-color: #eff6ff;
+      border-bottom: 1.5px solid #1d4ed8;
+    }
+
+    .line-input::placeholder {
+      color: #94a3b8;
+      font-weight: 400;
+      font-size: 9.5px;
+    }
+
+    .line-input.invalid,
+    .line-select.invalid {
+      border-bottom: 2px solid #dc2626 !important;
+      background-color: #fef2f2 !important;
+    }
+
+    .line-input.valid-ok {
+      border-bottom: 1px solid #0f766e;
+    }
+
+    .product-invalid {
+      outline: 1.5px solid #dc2626;
+      outline-offset: 4px;
+      border-radius: 3px;
+      background-color: #fef2f2;
+    }
+
+    /* Subtle helper for date/select sizing */
+    .line-select {
+      cursor: pointer;
+      padding-right: 1px;
+    }
+
+    /* Official checkbox styling */
+    .form-cb {
+      width: 11.5px;
+      height: 11.5px;
+      margin: 0 3px 0 0;
+      vertical-align: middle;
+      accent-color: #111111;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .cb-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 2px;
+      margin-bottom: 2px;
+    }
+
+    .cb-row label {
+      cursor: pointer;
+      line-height: 1.26;
+    }
+
+    .cb-row input[type="checkbox"] {
+      margin-top: 2px;
+    }
+
+    /* Banner lines */
+    .banner-title {
+      font-family: 'Times New Roman', 'Liberation Serif', Georgia, serif;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: 0.2em;
+      text-align: center;
+      border-top: 1.75px solid #000;
+      border-bottom: 1.75px solid #000;
+      padding: 5px 0 4px 0;
+      margin: 7px 0 6px 0;
+      text-transform: uppercase;
+    }
+
+    /* Responsive wrapper for mobile viewing */
+    .sheet-scroll-wrapper {
+      width: 100%;
+      overflow-x: auto;
+      padding: 0 12px;
+    }
+
+    /* Validation tooltip/message strip inside screen toolbar */
+    .toast-msg {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 9999;
+      max-width: 380px;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    /* ================================
+       PRINT / EXPORT TO PDF STYLES
+       ================================ */
+    @media print {
+      @page {
+        size: letter portrait;
+        margin: 0.34in 0.45in 0.3in 0.45in;
+      }
+
+      body {
+        background: #ffffff !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .sheet-scroll-wrapper {
+        padding: 0 !important;
+        overflow: visible !important;
+      }
+
+      .form-sheet {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-height: 10.3in !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        font-size: 10.8px;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .line-input,
+      .line-select {
+        background: transparent !important;
+        border-bottom: 1px solid #000 !important;
+        -webkit-appearance: none;
+        appearance: none;
+        color: #000 !important;
+      }
+
+      .line-input::placeholder {
+        color: transparent !important;
+      }
+
+      /* Hide native date/time calendar icons when printing */
+      input[type="date"]::-webkit-calendar-picker-indicator,
+      input[type="time"]::-webkit-calendar-picker-indicator,
+      input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+        display: none !important;
+        -webkit-appearance: none;
+      }
+
+      .line-input.invalid,
+      .line-select.invalid {
+        background: transparent !important;
+        border-bottom: 1px solid #000 !important;
+      }
+
+      .product-invalid {
+        outline: none !important;
+        background: transparent !important;
+      }
+
+      .page-break-avoid {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =====================================================
+       INTERACTIVE TOOLBAR (Hidden when printing / PDF)
+       ===================================================== -->
+  <header class="no-print sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-gray-200 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <div class="w-2.5 h-8 rounded-full bg-[#7b1113]"></div>
+        <div>
+          <h1 class="text-sm sm:text-base font-bold text-gray-900 leading-tight">
+            UP-PGH Blood Product Requisition Form
+          </h1>
+          <p class="text-[11px] text-gray-500">
+            PGH Form No. P-360040 • Fillable &amp; PDF-Ready Clinical Form
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <span id="validationBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-amber-50 text-amber-800 border border-amber-200">
+          <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+          <span id="validationBadgeText">Incomplete required fields</span>
+        </span>
+
+        <button type="button" id="btnClear" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-white hover:bg-red-50 text-red-700 border border-red-200 transition cursor-pointer">
+          Clear
+        </button>
+
+        <button type="button" id="btnPrint" class="px-4 py-1.5 rounded-lg text-xs font-semibold bg-[#7b1113] hover:bg-[#5e0d0e] text-white shadow-sm transition cursor-pointer flex items-center gap-1.5">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+          Validate &amp; Print / PDF
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible Validation Errors Panel -->
+    <div id="validationPanel" class="hidden max-w-5xl mx-auto px-4 pb-2.5">
+      <div class="bg-red-50 border border-red-200 rounded-lg p-2.5 text-xs text-red-800 flex items-start justify-between gap-3">
+        <div>
+          <p class="font-semibold mb-1">Please fix the following before printing:</p>
+          <ul id="validationList" class="list-disc list-inside space-y-0.5"></ul>
+        </div>
+        <button type="button" onclick="document.getElementById('validationPanel').classList.add('hidden')" class="text-red-500 hover:text-red-700 font-bold px-1 cursor-pointer">×</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================
+       OFFICIAL PRINTABLE FORM SHEET (P-360040)
+       ===================================================== -->
+  <div class="sheet-scroll-wrapper">
+    <form id="bprForm" class="form-sheet" novalidate>
+
+      <!-- TOP METADATA + BPR CONTROL NUMBER BOX -->
+      <div class="flex items-start justify-between mb-0.5">
+        <div class="text-[9px] leading-[1.2] font-sans pt-3">
+          <div class="font-bold">PGH Form No. P-360040</div>
+          <div>Rev 01 Eff. Date: 15 Nov 2015</div>
+        </div>
+
+        <div class="border-[1.25px] border-black px-2.5 py-1.5 w-[2.25in] min-h-[0.58in] flex flex-col justify-between">
+          <div class="font-bold text-[10.5px] font-sans">BPR Control Number:</div>
+          <input type="text" id="bprControlNo" name="bprControlNo" class="line-input w-full border-b-0 focus:border-b" placeholder="(For Blood Bank use)" />
+        </div>
+      </div>
+
+      <!-- OFFICIAL HEADER WITH UP SEAL & PGH LOGO -->
+      <div class="flex items-center gap-2.5 mt-[-14px] mb-1.5">
+        <div class="flex items-center gap-1.5 shrink-0">
+          <!-- UP Seal (Wikimedia Commons) -->
+          <img
+            src="https://commons.wikimedia.org/wiki/Special:FilePath/University_of_the_Philippines_seal.svg"
+            alt="UP Seal"
+            class="w-[66px] h-[66px] object-contain"
+            onerror="this.onerror=null; this.src='https://placehold.co/66x66/7b1113/ffffff?text=UP';"
+          />
+          <!-- PGH Logo (Wikimedia Commons) -->
+          <img
+            src="https://commons.wikimedia.org/wiki/Special:FilePath/UP_PGH_logo.svg"
+            alt="UP-PGH Logo"
+            class="w-[74px] h-[62px] object-contain"
+            onerror="this.onerror=null; this.src='https://placehold.co/74x62/014421/ffffff?text=PGH';"
+          />
+        </div>
+
+        <div class="leading-[1.22]">
+          <div class="font-sans font-bold text-[13.5px] tracking-[0.02em]">DEPARTMENT OF LABORATORIES</div>
+          <div class="font-sans font-bold text-[13.5px] tracking-[0.02em]">UP - PHILIPPINE GENERAL HOSPITAL</div>
+          <div class="font-sans text-[10px] font-medium mt-0.5">
+            2nd Floor, Central Block Building, UP-PGH Taft Avenue, Manila 1000
+          </div>
+          <div class="font-sans text-[10px] font-medium">
+            Tel: (632) 85548400 Local 3201/ Email: laboratories.uppgh@up.edu.ph
+          </div>
+        </div>
+      </div>
+
+      <!-- FORM TITLE BANNER -->
+      <div class="banner-title">
+        BLOOD PRODUCT REQUISITION FORM
+      </div>
+
+      <!-- SUBTITLE + REQUEST DATE & TIME -->
+      <div class="flex items-start justify-between mb-3">
+        <div class="italic text-[10.8px] pt-0.5">
+          (to be filled up by a physician and submitted upon blood request)
+        </div>
+
+        <div class="text-[10.8px] space-y-1 pr-1">
+          <div class="flex items-center justify-end gap-1">
+            <label for="reqDate" class="font-normal">Date:</label>
+            <input type="date" id="reqDate" name="reqDate" class="line-input w-[1.35in]" required />
+          </div>
+          <div class="flex items-center justify-end gap-1">
+            <label for="reqTime" class="font-normal">Time:</label>
+            <input type="time" id="reqTime" name="reqTime" class="line-input w-[1.35in]" required />
+          </div>
+        </div>
+      </div>
+
+      <!-- PATIENT DEMOGRAPHICS SECTION -->
+      <div class="space-y-1.5 mb-3 page-break-avoid">
+        <!-- Row 1: Name | Age/Sex | Birthdate | Weight (single line on desktop & print) -->
+        <div class="flex flex-nowrap items-end gap-x-1">
+          <span class="font-bold whitespace-nowrap">Patient’s Name:</span>
+          <input type="text" id="lastName" name="lastName" class="line-input flex-1 min-w-[82px]" placeholder="Last Name" minlength="2" required />
+          <span class="text-[10px]">,</span>
+          <input type="text" id="firstName" name="firstName" class="line-input flex-1 min-w-[82px]" placeholder="First Name" minlength="2" required />
+          <input type="text" id="middleName" name="middleName" class="line-input w-[32px] text-center" placeholder="M.I." />
+
+          <span class="font-bold whitespace-nowrap ml-1.5">Age/Sex:</span>
+          <input type="text" id="computedAge" name="computedAge" class="line-input w-[30px] text-center" placeholder="Age" readonly tabindex="-1" title="Auto-computed from Birthdate" />
+          <span>/</span>
+          <select id="sex" name="sex" class="line-select w-[30px]" required>
+            <option value="">--</option>
+            <option value="M">M</option>
+            <option value="F">F</option>
+          </select>
+
+          <span class="font-bold whitespace-nowrap ml-1.5">Birthdate:</span>
+          <input type="date" id="birthdate" name="birthdate" class="line-input w-[96px]" required />
+
+          <span class="font-bold whitespace-nowrap ml-1.5">Weight:</span>
+          <input type="number" id="weight" name="weight" step="0.1" min="0.2" max="400" class="line-input w-[36px] text-right" placeholder="kg" />
+          <select id="weightUnit" name="weightUnit" class="line-select w-[28px]">
+            <option value="kg">kg</option>
+            <option value="g">g</option>
+          </select>
+        </div>
+
+        <!-- Row 2: Case Number | Location | Attending MD & Contact no (single line) -->
+        <div class="flex flex-nowrap items-end gap-x-1">
+          <span class="font-bold whitespace-nowrap">Case Number:</span>
+          <input type="text" id="caseNumber" name="caseNumber" maxlength="7" inputmode="numeric" pattern="\d{7}" class="line-input w-[1.08in] tracking-wider" placeholder="7 digits" required />
+
+          <span class="font-bold whitespace-nowrap ml-2">Location:</span>
+          <input list="pghLocations" id="location" name="location" class="line-input w-[1.5in]" placeholder="Ward / Unit / ER" required />
+          <span class="font-bold whitespace-nowrap ml-2">Attending MD&amp; Contact no:</span>
+          <input type="text" id="attendingMD" name="attendingMD" class="line-input flex-1 min-w-[140px]" placeholder="Dr. Name / Mobile No." required />
+        </div>
+
+        <!-- Row 3: Diagnosis -->
+        <div class="flex items-end gap-1.5">
+          <span class="font-bold whitespace-nowrap">Diagnosis:</span>
+          <input type="text" id="diagnosis" name="diagnosis" class="line-input flex-1" placeholder="Primary working / admitting diagnosis" required />
+        </div>
+      </div>
+
+      <!-- BLOOD TYPE, HISTORY & LAB RESULTS (2 COLUMNS) -->
+      <div class="grid grid-cols-12 gap-x-3 mb-3 page-break-avoid">
+        <!-- Left Column: Blood History -->
+        <div class="col-span-7 space-y-1.5 pt-2">
+          <div class="flex flex-nowrap items-end gap-x-1">
+            <span class="font-bold whitespace-nowrap">Patient’s Blood Type:</span>
+            <select id="bloodType" name="bloodType" class="line-select w-[42px]">
+              <option value="">--</option>
+              <option value="A">A</option>
+              <option value="B">B</option>
+              <option value="AB">AB</option>
+              <option value="O">O</option>
+            </select>
+            <span class="ml-1">Rh</span>
+            <select id="rhFactor" name="rhFactor" class="line-select w-[46px]">
+              <option value="">--</option>
+              <option value="+">(+)</option>
+              <option value="-">(-)</option>
+            </select>
+            <span class="ml-1 whitespace-nowrap">Date done</span>
+            <input type="date" id="btDateDone" name="btDateDone" class="line-input flex-1 min-w-[88px]" />
+          </div>
+
+          <div class="flex flex-nowrap items-end gap-x-1">
+            <span class="whitespace-nowrap">Most recent transfusion?</span>
+            <input type="number" id="recentTransUnits" min="0" class="line-input w-[26px] text-center" />
+            <span class="whitespace-nowrap">units of</span>
+            <input type="text" id="recentTransProduct" class="line-input w-[46px]" placeholder="PRBC" />
+            <span>on</span>
+            <input type="date" id="recentTransDate" name="recentTransDate" class="line-input w-[84px]" />
+            <span>at</span>
+            <input type="text" id="recentTransPlace" class="line-input flex-1 min-w-[40px]" />
+          </div>
+
+          <div class="flex flex-nowrap items-center gap-x-1">
+            <span class="whitespace-nowrap">Previous Transfusion Reactions?</span>
+            <label class="inline-flex items-center cursor-pointer whitespace-nowrap">
+              <input type="checkbox" id="rxYes" name="rxYes" class="form-cb" />
+              <span>Yes (specify)</span>
+            </label>
+            <input type="text" id="rxSpecify" name="rxSpecify" class="line-input flex-1 min-w-[55px]" />
+            <label class="inline-flex items-center cursor-pointer ml-1 whitespace-nowrap">
+              <input type="checkbox" id="rxNo" name="rxNo" class="form-cb" />
+              <span>No.</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Right Column: Lab Results -->
+        <div class="col-span-5 space-y-1 pl-4">
+          <div class="flex items-end gap-1">
+            <span class="font-bold whitespace-nowrap">Date of Lab Results:</span>
+            <input type="date" id="labDate" name="labDate" class="line-input flex-1 min-w-[88px]" />
+          </div>
+
+          <div class="flex flex-wrap items-end gap-x-1 gap-y-1">
+            <span>Most recent transfusion?</span>
+            <input type="number" id="recentTransUnits" min="0" class="line-input w-[34px] text-center" />
+            <span>units of</span>
+            <input type="text" id="recentTransProduct" class="line-input w-[68px]" placeholder="PRBC/PC" />
+            <span>on</span>
+            <input type="date" id="recentTransDate" name="recentTransDate" class="line-input w-[100px]" />
+            <span>at</span>
+            <input type="text" id="recentTransPlace" class="line-input flex-1 min-w-[56px]" />
+          </div>
+
+          <div class="flex flex-wrap items-center gap-x-1.5 gap-y-1">
+            <span>Previous Transfusion Reactions?</span>
+            <label class="inline-flex items-center cursor-pointer">
+              <input type="checkbox" id="rxYes" name="rxYes" class="form-cb" />
+              <span>Yes (specify)</span>
+            </label>
+            <input type="text" id="rxSpecify" name="rxSpecify" class="line-input flex-1 min-w-[85px]" />
+            <label class="inline-flex items-center cursor-pointer ml-1">
+              <input type="checkbox" id="rxNo" name="rxNo" class="form-cb" />
+              <span>No.</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Right Column: Lab Results -->
+        <div class="col-span-5 space-y-1">
+          <div class="flex items-end gap-1">
+            <span class="font-bold whitespace-nowrap">Date of Lab Results:</span>
+            <input type="date" id="labDate" name="labDate" class="line-input flex-1 min-w-[100px]" />
+          </div>
+          <div class="flex items-end gap-1">
+            <span>Hb</span>
+            <input type="text" id="labHb" class="line-input w-[46px] text-center" />
+            <span>Hct</span>
+            <input type="text" id="labHct" class="line-input w-[46px] text-center" />
+            <span>PC</span>
+            <input type="text" id="labPC" class="line-input flex-1 min-w-[46px] text-center" />
+          </div>
+          <div class="flex items-end gap-1">
+            <span>PT</span>
+            <input type="text" id="labPT" class="line-input w-[46px] text-center" />
+            <span>INR</span>
+            <input type="text" id="labINR" class="line-input w-[46px] text-center" />
+            <span>Activity</span>
+            <input type="text" id="labActivity" class="line-input flex-1 min-w-[40px] text-center" />
+          </div>
+          <div class="flex items-end gap-1">
+            <span>PTT</span>
+            <input type="text" id="labPTT" class="line-input w-[46px] text-center" />
+            <span>Control</span>
+            <input type="text" id="labControl" class="line-input flex-1 min-w-[56px] text-center" />
+          </div>
+          <div class="flex items-end gap-1">
+            <span>TB</span>
+            <input type="text" id="labTB" class="line-input w-[46px] text-center" />
+            <span>DB</span>
+            <input type="text" id="labDB" class="line-input w-[46px] text-center" />
+            <span>IB</span>
+            <input type="text" id="labIB" class="line-input flex-1 min-w-[46px] text-center" />
+          </div>
+        </div>
+      </div>
+
+      <!-- DONOR & TYPE OF REQUEST -->
+      <div class="space-y-1 mb-3 pt-1 page-break-avoid">
+        <div class="flex flex-wrap items-center gap-x-3">
+          <span class="font-bold">With Donor</span>
+          <label class="inline-flex items-center cursor-pointer">
+            <input type="checkbox" id="donorNo" name="donorNo" class="form-cb" />
+            <span>No</span>
+          </label>
+          <label class="inline-flex items-center cursor-pointer">
+            <input type="checkbox" id="donorYes" name="donorYes" class="form-cb" />
+            <span>Yes (please attach donor slips).</span>
+          </label>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-x-4">
+          <span class="font-bold">Type of Request:</span>
+          <label class="inline-flex items-center cursor-pointer">
+            <input type="checkbox" id="reqEmergency" name="reqEmergency" class="form-cb" />
+            <span>Emergency</span>
+          </label>
+          <div class="inline-flex items-center flex-wrap gap-1">
+            <label class="inline-flex items-center cursor-pointer">
+              <input type="checkbox" id="reqNonEmergency" name="reqNonEmergency" class="form-cb" />
+              <span>Non-Emergency (Date Needed:</span>
+            </label>
+            <input type="date" id="dateNeeded" name="dateNeeded" class="line-input w-[108px]" />
+            <span>)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- DIVIDER LINE BEFORE BLOOD PRODUCTS -->
+      <hr class="border-t border-black mb-2.5" />
+
+      <!-- =====================================================
+           BLOOD PRODUCTS CHECKLIST (2 COLUMNS, EXACT MATCH)
+           ===================================================== -->
+      <div class="grid grid-cols-2 gap-x-7 mb-5 page-break-avoid flex-grow">
+
+        <!-- LEFT COLUMN: PRBC, PC, FFP -->
+        <div class="space-y-4">
+
+          <!-- 1. Packed Red Blood Cells (PRBC) -->
+          <div>
+            <div class="flex flex-wrap items-center gap-x-2 font-bold">
+              <label class="inline-flex items-center cursor-pointer">
+                <input type="checkbox" id="prodPRBC" class="form-cb" />
+                <span>Packed Red Blood Cells (PRBC)</span>
+              </label>
+              <label class="inline-flex items-center cursor-pointer">
+                <input type="checkbox" id="prbcLeuko" class="form-cb" />
+                <span>Leukoreduced</span>
+              </label>
+            </div>
+            <div class="flex flex-wrap items-end gap-x-1 mt-0.5 mb-1 pl-0.5">
+              <input type="number" id="prbcUnits" min="0" class="line-input w-[34px] text-center" />
+              <span class="font-semibold">Units OR</span>
+              <input type="number" id="prbcAliquots" min="0" class="line-input w-[32px] text-center" />
+              <span class="font-semibold">Aliquot/s of</span>
+              <input type="number" id="prbcAliquotCc" min="0" class="line-input w-[36px] text-center" />
+              <span class="font-semibold">cc each</span>
+            </div>
+            <div class="pl-5 space-y-1">
+              <div class="cb-row">
+                <input type="checkbox" id="prbcSympAnemia" class="form-cb" />
+                <div class="flex-1">
+                  <label for="prbcSympAnemia">Symptomatic Anemia (specify):</label>
+                  <input type="text" id="prbcSympAnemiaSpec" class="line-input w-full mt-0.5" />
+                </div>
+              </div>
+              <div class="cb-row">
+                <input type="checkbox" id="prbcOngoingBleed" class="form-cb" />
+                <div class="flex-1">
+                  <label for="prbcOngoingBleed">Ongoing Bleed (volume &amp; timeframe):</label>
+                  <input type="text" id="prbcOngoingBleedSpec" class="line-input w-full mt-0.5" />
+                </div>
+              </div>
+              <div class="cb-row">
+                <input type="checkbox" id="prbcNeonates" class="form-cb" />
+                <label for="prbcNeonates">Neonates: Hb&lt; 130 g/L &amp; assisted ventilation</label>
+              </div>
+              <div class="cb-row">
+                <input type="checkbox" id="prbcProcedure" class="form-cb" />
+                <div class="flex-1 flex items-end gap-1">
+                  <label for="prbcProcedure" class="whitespace-nowrap">For procedure (specify):</label>
+                  <input type="text" id="prbcProcedureSpec" class="line-input flex-1" />
+                </div>
+              </div>
+              <div class="cb-row">
+                <input type="checkbox" id="prbcOthers" class="form-cb" />
+                <div class="flex-1 flex items-end gap-1">
+                  <label for="prbcOthers" class="whitespace-nowrap">Others:</label>
+                  <input type="text" id="prbcOthersSpec" class="line-input flex-1" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Platelet Concentrate (PC) -->
+          <div>
+            <div class="flex flex-wrap items-center gap-x-4 font-bold">
+              <label class="inline-flex items-center cursor-pointer">
+                <input type="checkbox" id="prodPC" class="form-cb" />
+                <span>Platelet Concentrate (PC)</span>
+              </label>
+              <label class="inline-flex items-center cursor-pointer">
+                <input type="checkbox" id="pcLeuko" class="form-cb" />
+                <span>Leukoreduced</span>
+              </label>
+            </div>
+            <div class="flex items-end gap-x-1 mt-0.5 mb-1 pl-0.5">
+              <input type="number" id="pcUnits" min="0" class="line-input w-[34px] text-center" />
+              <span class="font-semibold">Units</span>
+            </div>
+            <div class="pl-5 space-y-1">
+              <div class="cb-row">
+                <input type="checkbox" id="pcMassive" class="form-cb" />
+                <label for="pcMassive">Massive Transfusion</label>
+              </div>
+              <div class="cb-row">
+                <input type="checkbox" id="pcActiveBleed" class="form-cb" />
+                <div class="flex-1 flex items-end gap-1">
+                  <label for="pcActiveBleed" class="whitespace-nowrap">Active Bleeding (specify):</label>
+                  <input type="text" id="pcActiveBleedSpec" class="line-input flex-1" />
+                </div>
+              </div>
+              <div class="cb-row">
+                <input type="checkbox" id="pcQualDefect" class="form-cb" />
+                <div class="flex-1 flex items-end gap-1">
+                  <label for="pcQualDefect" class="whitespace-nowrap">Qualitative Defect (specify):</label>
+                  <input type="text" id="pcQualDefectSpec" class="line-input flex-1" />
+                </div>
+              </div>
+              <div class="cb-row">
+                <input type="checkbox" id="pcProcedure" class="form-cb" />
+                <div class="flex-1 flex items-end gap-1">
+                  <label for="pcProcedure" class="whitespace-nowrap">For procedure (specify):</label>
+                  <input type="text" id="pcProcedureSpec" class="line-input flex-1" />
+                </div>
+              </div>
+              <div class="cb-row">
+                <input type="checkbox" id="pcOthers" class="form-cb" />
+                <div class="flex-1 flex items-end gap-1">
+                  <label for="pcOthers" class="whitespace-nowrap">Others:</label>
+                  <input type="text" id="pcOthersSpec" class="line-input flex-1" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Fresh Frozen Plasma (FFP) -->
+          <div>
+            <div class="font-bold">
+              <label class="inline-flex items-center cursor-pointer">
+                <input type="checkbox" id="prodFFP" class="form-cb" />
+                <span>Fresh Frozen Plasma (FFP)</span>
+              </label>
+            </div>
+            <div class="flex items-end gap-x-1 mt-0.5 mb-1 pl-0.5">
+              <input type="number" id="ffpUnits" min="0" class="line-input w-[34px] text-center" />
+              <span class="font-semibold">Units</span>
+            </div>
+            <div class="pl-5 space-y-1">
+              <div class="flex flex-wrap items-center gap-x-3">
+                <label class="inline-flex items-center cursor-pointer">
+                  <input type="checkbox" id="ffpPT" class="form-cb" />
+                  <span>PT &gt; 17 secs</span>
+                </label>
+                <label class="inline-flex items-center cursor-pointer">
+                  <input type="checkbox" id="ffpPTT" class="form-cb" />
+                  <span>PTT &gt; 47 secs</span>
+                </label>
+              </div>
+              <div class="cb-row">
+                <input type="checkbox" id="ffpActiveBleed" class="form-cb" />
+                <div class="flex-1 flex items-end gap-1">
+                  <label for="ffpActiveBleed" class="whitespace-nowrap">Active Bleeding (specify):</label>
+                  <input type="text" id="ffpActiveBleedSpec" class="line-input flex-1" />
+                </div>
+              </div>
+              <div class="cb-row">
+                <input type="checkbox" id="ffpTTP" class="form-cb" />
+                <label for="ffpTTP">TTP; Factor Deficiency</label>
+              </div>
+              <div class="cb-row">
+                <input type="checkbox" id="ffpWarfarin" class="form-cb" />
+                <label for="ffpWarfarin">Warfarin coagulopathy</label>
+              </div>
+              <div class="cb-row">
+                <input type="checkbox" id="ffpOtherCoag" class="form-cb" />
+                <div class="flex-1 flex flex-wrap items-end gap-x-1">
+                  <label for="ffpOtherCoag" class="whitespace-nowrap">Other clinical coagulopathy (specify):</label>
+                  <input type="text" id="ffpOtherCoagSpec" class="line-input flex-1 min-w-[40px]" />
+                </div>
+              </div>
+              <div class="cb-row">
+                <input type="checkbox" id="ffpMassive" class="form-cb" />
+                <label for="ffpMassive">Massive or exchange transfusion.</label>
+              </div>
+              <div class="cb-row">
+                <input type="checkbox" id="ffpOthers" class="form-cb" />
+                <div class="flex-1 flex items-end gap-1">
+                  <label for="ffpOthers" class="whitespace-nowrap">Others:</label>
+                  <input type="text" id="ffpOthersSpec" class="line-input flex-1" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- RIGHT COLUMN: Cryoprecipitate, Cryosupernate, Whole Blood -->
+        <div class="space-y-4">
+
+          <!-- 4. Cryoprecipitate -->
+          <div>
+            <div class="font-bold">
+              <label class="inline-flex items-center cursor-pointer">
+                <input type="checkbox" id="prodCryo" class="form-cb" />
+                <span>Cryoprecipitate</span>
+              </label>
+            </div>
+            <div class="flex items-end gap-x-1 mt-0.5 mb-1 pl-0.5">
+              <input type="number" id="cryoUnits" min="0" class="line-input w-[34px] text-center" />
+              <span class="font-semibold">Units</span>
+            </div>
+            <div class="pl-5 space-y-1">
+              <div class="cb-row">
+                <input type="checkbox" id="cryoHypo" class="form-cb" />
+                <label for="cryoHypo">Hypofibrinogenemia</label>
+              </div>
+              <div class="cb-row">
+                <input type="checkbox" id="cryoHemoA" class="form-cb" />
+                <label for="cryoHemoA">Hemophilia A</label>
+              </div>
+              <div class="cb-row">
+                <input type="checkbox" id="cryoVWD" class="form-cb" />
+                <label for="cryoVWD">Von Willebrand’s disease</label>
+              </div>
+              <div class="cb-row">
+                <input type="checkbox" id="cryoDIC" class="form-cb" />
+                <label for="cryoDIC">Disseminated Intravascular Coagulation</label>
+              </div>
+              <div class="cb-row">
+                <input type="checkbox" id="cryoUremic" class="form-cb" />
+                <label for="cryoUremic">Uremic bleeding with prolonged bleeding time</label>
+              </div>
+              <div class="cb-row">
+                <input type="checkbox" id="cryoOthers" class="form-cb" />
+                <div class="flex-1 flex items-end gap-1">
+                  <label for="cryoOthers" class="whitespace-nowrap">Others:</label>
+                  <input type="text" id="cryoOthersSpec" class="line-input flex-1" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5. Cryosupernate -->
+          <div>
+            <div class="font-bold">
+              <label class="inline-flex items-center cursor-pointer">
+                <input type="checkbox" id="prodCryoSup" class="form-cb" />
+                <span>Cryosupernate</span>
+              </label>
+            </div>
+            <div class="flex items-end gap-x-1 mt-0.5 mb-1 pl-0.5">
+              <input type="number" id="cryoSupUnits" min="0" class="line-input w-[34px] text-center" />
+              <span class="font-semibold">Units</span>
+            </div>
+            <div class="pl-5 space-y-1">
+              <div class="cb-row">
+                <input type="checkbox" id="csHemoB" class="form-cb" />
+                <label for="csHemoB">Hemophilia B or TTP.</label>
+              </div>
+              <div class="cb-row">
+                <input type="checkbox" id="csFactor" class="form-cb" />
+                <label for="csFactor">Factor II, VII, or X deficiency.</label>
+              </div>
+              <div class="cb-row">
+                <input type="checkbox" id="csWarfarin" class="form-cb" />
+                <label for="csWarfarin">Warfarin anticoagulation.</label>
+              </div>
+              <div class="cb-row">
+                <input type="checkbox" id="csLiver" class="form-cb" />
+                <label for="csLiver">Liver Disease</label>
+              </div>
+              <div class="cb-row">
+                <input type="checkbox" id="csOthers" class="form-cb" />
+                <div class="flex-1 flex items-end gap-1">
+                  <label for="csOthers" class="whitespace-nowrap">Others:</label>
+                  <input type="text" id="csOthersSpec" class="line-input flex-1" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 6. Whole Blood -->
+          <div>
+            <div class="flex flex-wrap items-center gap-x-2 font-bold">
+              <label class="inline-flex items-center cursor-pointer">
+                <input type="checkbox" id="prodWB" class="form-cb" />
+                <span>Whole Blood</span>
+              </label>
+              <label class="inline-flex items-center cursor-pointer">
+                <input type="checkbox" id="wbFresh" class="form-cb" />
+                <span>Fresh (&lt;5 days of storage)</span>
+              </label>
+            </div>
+            <div class="flex items-end gap-x-1 mt-0.5 mb-1 pl-0.5">
+              <input type="number" id="wbUnits" min="0" class="line-input w-[34px] text-center" />
+              <span class="font-semibold">Units</span>
+            </div>
+            <div class="pl-5 space-y-1">
+              <div class="cb-row">
+                <input type="checkbox" id="wbActiveBleed" class="form-cb" />
+                <div class="flex-1 flex flex-wrap items-end gap-x-1">
+                  <label for="wbActiveBleed">Active bleeding with &gt; 25% blood loss, or with symptoms (specify):</label>
+                  <input type="text" id="wbActiveBleedSpec" class="line-input flex-1 min-w-[60px]" />
+                </div>
+              </div>
+              <div class="cb-row">
+                <input type="checkbox" id="wbExchange" class="form-cb" />
+                <div class="flex-1 flex flex-wrap items-end gap-x-1">
+                  <label for="wbExchange">Exchange Transfusion – Hyperbilirubinemia &lt; 1 wk old or with illness (specify):</label>
+                  <input type="text" id="wbExchangeSpec" class="line-input flex-1 min-w-[60px]" />
+                </div>
+              </div>
+              <div class="cb-row">
+                <input type="checkbox" id="wbOther" class="form-cb" />
+                <div class="flex-1 flex items-end gap-1">
+                  <label for="wbOther" class="whitespace-nowrap">Other:</label>
+                  <input type="text" id="wbOtherSpec" class="line-input flex-1" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- =====================================================
+           SIGNATURES & ENDORSEMENT FOOTER
+           ===================================================== -->
+      <div class="mt-auto pt-4 space-y-5 page-break-avoid">
+        <!-- Row 1: Accomplished by | Favorably Endorsed -->
+        <div class="grid grid-cols-2 gap-x-8">
+          <div>
+            <div class="flex items-end gap-1.5">
+              <span class="font-bold whitespace-nowrap">Accomplished by:</span>
+              <input type="text" id="accomplishedBy" class="line-input flex-1" placeholder="Printed Name of RIC/MD" required />
+            </div>
+            <div class="text-center text-[9.8px] mt-0.5 pl-24">Signature over printed name of RIC/MD</div>
+          </div>
+
+          <div>
+            <div class="flex items-end gap-1.5">
+              <span class="font-bold whitespace-nowrap">Favorably Endorsed:</span>
+              <input type="text" id="endorsedBy" class="line-input flex-1" placeholder="Printed Name of Chief/Senior Resident" />
+            </div>
+            <div class="text-center text-[9.8px] mt-0.5 pl-24">Chief Resident/Senior Resident</div>
+          </div>
+        </div>
+
+        <!-- Row 2: Year Level -->
+        <div class="grid grid-cols-2 gap-x-8 -mt-2">
+          <div class="flex items-end gap-1.5">
+            <span class="font-bold whitespace-nowrap">Year level:</span>
+            <select id="yearLevel" class="line-select w-[210px]">
+              <option value="">-- Select Year Level --</option>
+              <option value="Medical Clerk">Medical Clerk</option>
+              <option value="PGI (Intern)">PGI (Intern)</option>
+              <option value="1st Year Resident">1st Year Resident</option>
+              <option value="2nd Year Resident">2nd Year Resident</option>
+              <option value="3rd Year Resident">3rd Year Resident</option>
+              <option value="4th Year Resident">4th Year Resident</option>
+              <option value="5th Year Resident">5th Year Resident</option>
+              <option value="Chief Resident">Chief Resident</option>
+              <option value="Fellow">Fellow</option>
+              <option value="Consultant / Attending">Consultant / Attending</option>
+            </select>
+          </div>
+          <div></div>
+        </div>
+
+        <!-- Row 3: Received by | Date/Time Received -->
+        <div class="grid grid-cols-2 gap-x-8 pt-1">
+          <div>
+            <div class="flex items-end gap-1.5">
+              <span class="font-bold whitespace-nowrap">Received by:</span>
+              <input type="text" id="receivedBy" class="line-input flex-1" placeholder="(For Blood Bank RMT)" />
+            </div>
+            <div class="text-center text-[9.8px] mt-0.5 pl-16">Signature over printed name of RMT</div>
+          </div>
+
+          <div>
+            <div class="flex items-end gap-1.5">
+              <span class="font-bold whitespace-nowrap">Date/Time Received:</span>
+              <input type="datetime-local" id="dateTimeReceived" class="line-input flex-1" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </form>
+  </div>
+
+  <!-- Toast Notification (replaces alert/confirm) -->
+  <div id="toast" class="toast-msg no-print opacity-0 pointer-events-none translate-y-2 bg-gray-900 text-white text-xs px-4 py-2.5 rounded-lg shadow-lg"></div>
+
+  <script>
+    /* =====================================================
+       FORM LOGIC, AUTO-COMPUTE & INPUT VALIDATION
+       ===================================================== */
+    (function () {
+      const form = document.getElementById('bprForm');
+      const birthdateEl = document.getElementById('birthdate');
+      const computedAgeEl = document.getElementById('computedAge');
+      const caseNumberEl = document.getElementById('caseNumber');
+      const lastNameEl = document.getElementById('lastName');
+      const firstNameEl = document.getElementById('firstName');
+      const reqDateEl = document.getElementById('reqDate');
+      const reqTimeEl = document.getElementById('reqTime');
+      const validationBadge = document.getElementById('validationBadge');
+      const validationBadgeText = document.getElementById('validationBadgeText');
+      const validationPanel = document.getElementById('validationPanel');
+      const validationList = document.getElementById('validationList');
+
+      // Show a non-blocking toast notification
+      let toastTimer;
+      function showToast(message, isError = false) {
+        const toast = document.getElementById('toast');
+        toast.textContent = message;
+        toast.className = `toast-msg no-print px-4 py-2.5 rounded-lg shadow-lg text-xs font-medium transition-all ${
+          isError ? 'bg-red-700 text-white' : 'bg-gray-900 text-white'
+        }`;
+        toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-2');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-2');
+        }, 3200);
+      }
+
+      // Auto-fill current date & time on initial load
+      function setCurrentDateTime() {
+        const now = new Date();
+        const yyyy = now.getFullYear();
+        const mm = String(now.getMonth() + 1).padStart(2, '0');
+        const dd = String(now.getDate()).padStart(2, '0');
+        const hh = String(now.getHours()).padStart(2, '0');
+        const min = String(now.getMinutes()).padStart(2, '0');
+        reqDateEl.value = `${yyyy}-${mm}-${dd}`;
+        reqTimeEl.value = `${hh}:${min}`;
+      }
+
+      // Validate that a date string (YYYY-MM-DD) is a real calendar date
+      function isValidDateString(dateStr) {
+        if (!dateStr) return false;
+        const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateStr);
+        if (!match) return false;
+        const y = Number(match[1]);
+        const m = Number(match[2]);
+        const d = Number(match[3]);
+        const dt = new Date(y, m - 1, d);
+        return dt.getFullYear() === y && dt.getMonth() === m - 1 && dt.getDate() === d;
+      }
+
+      // Auto-compute age from birthdate (shows years, months if <1yo, days if <1mo)
+      function updateAgeFromBirthdate() {
+        const val = birthdateEl.value;
+        if (!isValidDateString(val)) {
+          computedAgeEl.value = '';
+          return;
+        }
+        const dob = new Date(val + 'T00:00:00');
+        const refDate = isValidDateString(reqDateEl.value)
+          ? new Date(reqDateEl.value + 'T00:00:00')
+          : new Date();
+
+        if (dob > refDate) {
+          computedAgeEl.value = '';
+          birthdateEl.classList.add('invalid');
+          showToast('Birthdate cannot be in the future.', true);
+          return;
+        }
+
+        let years = refDate.getFullYear() - dob.getFullYear();
+        let months = refDate.getMonth() - dob.getMonth();
+        let days = refDate.getDate() - dob.getDate();
+
+        if (days < 0) {
+          months -= 1;
+          const prevMonthDays = new Date(refDate.getFullYear(), refDate.getMonth(), 0).getDate();
+          days += prevMonthDays;
+        }
+        if (months < 0) {
+          years -= 1;
+          months += 12;
+        }
+
+        if (years >= 1) {
+          computedAgeEl.value = `${years}`;
+        } else if (months >= 1) {
+          computedAgeEl.value = `${months}m`;
+        } else {
+          computedAgeEl.value = `${Math.max(0, days)}d`;
+        }
+      }
+
+      // Restrict Case Number to digits only (max 7)
+      caseNumberEl.addEventListener('input', () => {
+        caseNumberEl.value = caseNumberEl.value.replace(/\D/g, '').slice(0, 7);
+        runLiveValidation(false);
+      });
+
+      // Mutually exclusive checkbox groups (for official paper checkbox feel)
+      function makeExclusive(idA, idB) {
+        const a = document.getElementById(idA);
+        const b = document.getElementById(idB);
+        if (!a || !b) return;
+        a.addEventListener('change', () => { if (a.checked) b.checked = false; });
+        b.addEventListener('change', () => { if (b.checked) a.checked = false; });
+      }
+      makeExclusive('rxYes', 'rxNo');
+      makeExclusive('donorNo', 'donorYes');
+      makeExclusive('reqEmergency', 'reqNonEmergency');
+
+      // Validate all required & formatted fields
+      function runLiveValidation(showPanel = false) {
+        const errors = [];
+
+        // Clear previous invalid classes
+        form.querySelectorAll('.invalid').forEach(el => el.classList.remove('invalid'));
+        form.querySelectorAll('.product-invalid').forEach(el => el.classList.remove('product-invalid'));
+
+        // 1. Last Name (min 2 chars)
+        if (lastNameEl.value.trim().length < 2) {
+          errors.push('Last Name must be at least 2 characters long.');
+          lastNameEl.classList.add('invalid');
+        }
+
+        // 2. First Name (min 2 chars)
+        if (firstNameEl.value.trim().length < 2) {
+          errors.push('First Name must be at least 2 characters long.');
+          firstNameEl.classList.add('invalid');
+        }
+
+        // 3. Case Number (exact 7 digits)
+        if (!/^\d{7}$/.test(caseNumberEl.value.trim())) {
+          errors.push('Case Number must be an exact 7-digit number.');
+          caseNumberEl.classList.add('invalid');
+        }
+
+        // 4. Request Date (must be valid date)
+        if (!isValidDateString(reqDateEl.value)) {
+          errors.push('Request Date must be a valid date.');
+          reqDateEl.classList.add('invalid');
+        }
+
+        // 5. Birthdate (must be valid date and not in future)
+        if (!isValidDateString(birthdateEl.value)) {
+          errors.push('Birthdate must be a valid date.');
+          birthdateEl.classList.add('invalid');
+        } else {
+          const dob = new Date(birthdateEl.value + 'T00:00:00');
+          const ref = isValidDateString(reqDateEl.value)
+            ? new Date(reqDateEl.value + 'T00:00:00')
+            : new Date();
+          if (dob > ref) {
+            errors.push('Birthdate cannot be after the request date.');
+            birthdateEl.classList.add('invalid');
+          }
+        }
+
+        // 6. Optional date fields must be valid if filled
+        const optionalDates = [
+          { id: 'btDateDone', label: 'Blood Type Date Done' },
+          { id: 'recentTransDate', label: 'Most Recent Transfusion Date' },
+          { id: 'labDate', label: 'Date of Lab Results' },
+          { id: 'dateNeeded', label: 'Date Needed' },
+        ];
+        optionalDates.forEach(item => {
+          const el = document.getElementById(item.id);
+          if (el && el.value && !isValidDateString(el.value)) {
+            errors.push(`${item.label} must be a valid date.`);
+            el.classList.add('invalid');
+          }
+        });
+
+        // 7. Sex dropdown
+        const sexEl = document.getElementById('sex');
+        if (!sexEl.value) {
+          errors.push('Sex must be selected.');
+          sexEl.classList.add('invalid');
+        }
+
+        // 8. Blood Products & Indication Subheadings validation
+        const productGroups = [
+          {
+            id: 'prodPRBC',
+            name: 'Packed Red Blood Cells (PRBC)',
+            subs: ['prbcSympAnemia', 'prbcOngoingBleed', 'prbcNeonates', 'prbcProcedure', 'prbcOthers']
+          },
+          {
+            id: 'prodPC',
+            name: 'Platelet Concentrate (PC)',
+            subs: ['pcMassive', 'pcActiveBleed', 'pcQualDefect', 'pcProcedure', 'pcOthers']
+          },
+          {
+            id: 'prodFFP',
+            name: 'Fresh Frozen Plasma (FFP)',
+            subs: ['ffpPT', 'ffpPTT', 'ffpActiveBleed', 'ffpTTP', 'ffpWarfarin', 'ffpOtherCoag', 'ffpMassive', 'ffpOthers']
+          },
+          {
+            id: 'prodCryo',
+            name: 'Cryoprecipitate',
+            subs: ['cryoHypo', 'cryoHemoA', 'cryoVWD', 'cryoDIC', 'cryoUremic', 'cryoOthers']
+          },
+          {
+            id: 'prodCryoSup',
+            name: 'Cryosupernate',
+            subs: ['csHemoB', 'csFactor', 'csWarfarin', 'csLiver', 'csOthers']
+          },
+          {
+            id: 'prodWB',
+            name: 'Whole Blood',
+            subs: ['wbActiveBleed', 'wbExchange', 'wbOther']
+          }
+        ];
+
+        const checkedProducts = productGroups.filter(g => document.getElementById(g.id)?.checked);
+        if (checkedProducts.length === 0) {
+          errors.push('At least one blood product checkbox must be selected.');
+          productGroups.forEach(g => {
+            document.getElementById(g.id)?.closest('div.font-bold')?.classList.add('product-invalid');
+          });
+        } else {
+          checkedProducts.forEach(g => {
+            const hasSub = g.subs.some(subId => document.getElementById(subId)?.checked);
+            if (!hasSub) {
+              errors.push(`Select at least one indication under ${g.name}.`);
+              document.getElementById(g.id)?.closest('.font-bold')?.parentElement?.classList.add('product-invalid');
+            }
+          });
+        }
+
+        // Update top badge status
+        if (errors.length === 0) {
+          validationBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-800 border border-emerald-200';
+          validationBadge.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-500"></span><span>Ready to print / PDF</span>';
+          validationPanel.classList.add('hidden');
+        } else {
+          validationBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-amber-50 text-amber-800 border border-amber-200';
+          validationBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-500"></span><span>${errors.length} validation issue${errors.length > 1 ? 's' : ''}</span>`;
+          if (showPanel) {
+            validationList.innerHTML = errors.map(e => `<li>${e}</li>`).join('');
+            validationPanel.classList.remove('hidden');
+          }
+        }
+
+        return errors;
+      }
+
+      // Attach listeners
+      birthdateEl.addEventListener('change', () => {
+        updateAgeFromBirthdate();
+        runLiveValidation(false);
+      });
+      reqDateEl.addEventListener('change', () => {
+        updateAgeFromBirthdate();
+        runLiveValidation(false);
+      });
+      form.querySelectorAll('input, select').forEach(el => {
+        el.addEventListener('input', () => runLiveValidation(false));
+        el.addEventListener('change', () => runLiveValidation(false));
+      });
+
+      // Validate & Print / Export PDF
+      document.getElementById('btnPrint').addEventListener('click', () => {
+        const errors = runLiveValidation(true);
+        if (errors.length > 0) {
+          showToast(`Please fix ${errors.length} validation error(s) before printing.`, true);
+          return;
+        }
+        window.print();
+      });
+
+      // Clear Form
+      document.getElementById('btnClear').addEventListener('click', () => {
+        form.reset();
+        computedAgeEl.value = '';
+        setCurrentDateTime();
+        validationPanel.classList.add('hidden');
+        runLiveValidation(false);
+        showToast('Form cleared.');
+      });
+
+      // Initialize
+      setCurrentDateTime();
+      runLiveValidation(false);
+    })();
+  </script>
+</body>
+</html>
