@@ -41,28 +41,30 @@
       min-height: var(--paper-min-height);
       margin: 20px auto 40px auto;
       background: #ffffff;
-      padding: 0.38in 0.5in 0.36in 0.5in;
+      padding: 0.34in 0.46in 0.32in 0.46in;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.14);
       border-radius: 4px;
       font-family: 'Times New Roman', 'Liberation Serif', Georgia, serif;
-      font-size: 11px;
-      line-height: 1.24;
+      font-size: 10.5px;
+      line-height: 1.22;
       color: #000000;
       position: relative;
+      display: flex;
+      flex-direction: column;
     }
 
     /* Inline Form Inputs styled as official underline blanks */
     .line-input,
     .line-select {
-      font-family: 'Inter', Arial, sans-serif;
+      font-family: 'Times New Roman', 'Liberation Serif', Georgia, serif;
       font-size: 10.5px;
-      font-weight: 500;
-      color: #0f172a;
+      font-weight: 400;
+      color: #000000;
       background: transparent;
       border: none;
       border-bottom: 1px solid #000000;
       border-radius: 0;
-      padding: 0 3px 1px 3px;
+      padding: 0 2px 0 2px;
       outline: none;
       transition: background-color 0.15s ease, border-color 0.15s ease;
     }
@@ -74,9 +76,29 @@
     }
 
     .line-input::placeholder {
-      color: #94a3b8;
-      font-weight: 400;
-      font-size: 9.5px;
+      color: transparent;
+    }
+
+    #computedAge::placeholder {
+      color: #6b7280;
+      font-style: italic;
+      font-size: 9px;
+    }
+
+    /* Hide native mm/dd/yyyy and --:-- text when date/time inputs are empty */
+    input[type="date"].is-empty:not(:focus)::-webkit-datetime-edit,
+    input[type="time"].is-empty:not(:focus)::-webkit-datetime-edit,
+    input[type="datetime-local"].is-empty:not(:focus)::-webkit-datetime-edit {
+      color: transparent;
+    }
+
+    /* Ensure date/time slash placeholders don't show on print when empty */
+    @media print {
+      input[type="date"].is-empty::-webkit-datetime-edit,
+      input[type="time"].is-empty::-webkit-datetime-edit,
+      input[type="datetime-local"].is-empty::-webkit-datetime-edit {
+        color: transparent !important;
+      }
     }
 
     .line-input.invalid,
@@ -117,29 +139,29 @@
       display: flex;
       align-items: flex-start;
       gap: 2px;
-      margin-bottom: 2px;
+      margin-bottom: 1.5px;
     }
 
     .cb-row label {
       cursor: pointer;
-      line-height: 1.26;
+      line-height: 1.22;
     }
 
     .cb-row input[type="checkbox"] {
-      margin-top: 2px;
+      margin-top: 1.5px;
     }
 
     /* Banner lines */
     .banner-title {
       font-family: 'Times New Roman', 'Liberation Serif', Georgia, serif;
       font-weight: 700;
-      font-size: 15px;
-      letter-spacing: 0.2em;
+      font-size: 14.5px;
+      letter-spacing: 0.22em;
       text-align: center;
       border-top: 1.75px solid #000;
       border-bottom: 1.75px solid #000;
-      padding: 5px 0 4px 0;
-      margin: 7px 0 6px 0;
+      padding: 4px 0 3px 0;
+      margin: 6px 0 5px 0;
       text-transform: uppercase;
     }
 
@@ -166,13 +188,17 @@
     @media print {
       @page {
         size: letter portrait;
-        margin: 0.34in 0.45in 0.3in 0.45in;
+        margin: 0.30in 0.42in 0.28in 0.42in;
       }
 
+      html,
       body {
+        width: 100% !important;
+        height: auto !important;
         background: #ffffff !important;
         padding: 0 !important;
         margin: 0 !important;
+        overflow: visible !important;
       }
 
       .no-print {
@@ -181,32 +207,94 @@
 
       .sheet-scroll-wrapper {
         padding: 0 !important;
+        margin: 0 !important;
         overflow: visible !important;
       }
 
       .form-sheet {
-        width: 100% !important;
+        width: 7.66in !important;
         max-width: 100% !important;
-        min-height: 10.3in !important;
-        margin: 0 !important;
+        height: 10.4in !important;
+        min-height: 0 !important;
+        margin: 0 auto !important;
         padding: 0 !important;
         box-shadow: none !important;
         border-radius: 0 !important;
-        font-size: 10.8px;
-        display: flex;
-        flex-direction: column;
+        font-family: 'Times New Roman', 'Liberation Serif', Georgia, serif !important;
+        font-size: 10.2px !important;
+        line-height: 1.2 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+        overflow: visible !important;
+        page-break-after: avoid !important;
+        page-break-inside: avoid !important;
+        break-after: avoid !important;
+        break-inside: avoid !important;
+      }
+
+      /* Keep logo proportions faithful to the scanned form */
+      .form-sheet img {
+        max-height: 58px !important;
+        width: auto !important;
+      }
+
+      .form-sheet .mb-5 {
+        margin-bottom: 0.45rem !important;
+      }
+
+      .form-sheet .mb-3 {
+        margin-bottom: 0.4rem !important;
+      }
+
+      .form-sheet .mb-2\.5 {
+        margin-bottom: 0.3rem !important;
+      }
+
+      .form-sheet .space-y-5 > :not([hidden]) ~ :not([hidden]) {
+        margin-top: 0.85rem !important;
+      }
+
+      .form-sheet .space-y-4 > :not([hidden]) ~ :not([hidden]) {
+        margin-top: 0.65rem !important;
+      }
+
+      .form-sheet .space-y-1\.5 > :not([hidden]) ~ :not([hidden]) {
+        margin-top: 0.25rem !important;
+      }
+
+      .form-sheet .cb-row {
+        margin-bottom: 1.5px !important;
+      }
+
+      .form-sheet .cb-row label {
+        line-height: 1.2 !important;
+      }
+
+      .form-sheet .pt-4 {
+        padding-top: 0.5rem !important;
+      }
+
+      .banner-title {
+        font-size: 14px !important;
+        letter-spacing: 0.22em !important;
+        padding: 3.5px 0 3px 0 !important;
+        margin: 5px 0 4px 0 !important;
       }
 
       .line-input,
       .line-select {
+        font-family: 'Times New Roman', 'Liberation Serif', Georgia, serif !important;
+        font-size: 10px !important;
+        padding-bottom: 0 !important;
         background: transparent !important;
         border-bottom: 1px solid #000 !important;
         -webkit-appearance: none;
         appearance: none;
         color: #000 !important;
       }
-
-      .line-input::placeholder {
+      .line-input::placeholder,
+      #computedAge::placeholder {
         color: transparent !important;
       }
 
@@ -303,7 +391,7 @@
 
         <div class="border-[1.25px] border-black px-2.5 py-1.5 w-[2.25in] min-h-[0.58in] flex flex-col justify-between">
           <div class="font-bold text-[10.5px] font-sans">BPR Control Number:</div>
-          <input type="text" id="bprControlNo" name="bprControlNo" class="line-input w-full border-b-0 focus:border-b" placeholder="(For Blood Bank use)" />
+          <input type="text" id="bprControlNo" name="bprControlNo" class="line-input w-full border-b-0 focus:border-b" />
         </div>
       </div>
 
@@ -366,16 +454,16 @@
         <!-- Row 1: Name | Age/Sex | Birthdate | Weight (single line on desktop & print) -->
         <div class="flex flex-nowrap items-end gap-x-1">
           <span class="font-bold whitespace-nowrap">Patient’s Name:</span>
-          <input type="text" id="lastName" name="lastName" class="line-input flex-1 min-w-[82px]" placeholder="Last Name" minlength="2" required />
+          <input type="text" id="lastName" name="lastName" class="line-input flex-1 min-w-[82px]" minlength="2" required />
           <span class="text-[10px]">,</span>
-          <input type="text" id="firstName" name="firstName" class="line-input flex-1 min-w-[82px]" placeholder="First Name" minlength="2" required />
-          <input type="text" id="middleName" name="middleName" class="line-input w-[32px] text-center" placeholder="M.I." />
+          <input type="text" id="firstName" name="firstName" class="line-input flex-1 min-w-[82px]" minlength="2" required />
+          <input type="text" id="middleName" name="middleName" class="line-input w-[32px] text-center" />
 
           <span class="font-bold whitespace-nowrap ml-1.5">Age/Sex:</span>
-          <input type="text" id="computedAge" name="computedAge" class="line-input w-[30px] text-center" placeholder="Age" readonly tabindex="-1" title="Auto-computed from Birthdate" />
+          <input type="text" id="computedAge" name="computedAge" placeholder="Auto" class="line-input w-[30px] text-center" readonly tabindex="-1" title="Auto-computed from Birthdate" />
           <span>/</span>
           <select id="sex" name="sex" class="line-select w-[30px]" required>
-            <option value="">--</option>
+            <option value=""></option>
             <option value="M">M</option>
             <option value="F">F</option>
           </select>
@@ -384,7 +472,7 @@
           <input type="date" id="birthdate" name="birthdate" class="line-input w-[96px]" required />
 
           <span class="font-bold whitespace-nowrap ml-1.5">Weight:</span>
-          <input type="number" id="weight" name="weight" step="0.1" min="0.2" max="400" class="line-input w-[36px] text-right" placeholder="kg" />
+          <input type="number" id="weight" name="weight" step="0.1" min="0.2" max="400" class="line-input w-[36px] text-right" />
           <select id="weightUnit" name="weightUnit" class="line-select w-[28px]">
             <option value="kg">kg</option>
             <option value="g">g</option>
@@ -394,18 +482,18 @@
         <!-- Row 2: Case Number | Location | Attending MD & Contact no (single line) -->
         <div class="flex flex-nowrap items-end gap-x-1">
           <span class="font-bold whitespace-nowrap">Case Number:</span>
-          <input type="text" id="caseNumber" name="caseNumber" maxlength="7" inputmode="numeric" pattern="\d{7}" class="line-input w-[1.08in] tracking-wider" placeholder="7 digits" required />
+          <input type="text" id="caseNumber" name="caseNumber" maxlength="7" inputmode="numeric" pattern="\d{7}" class="line-input w-[1.08in] tracking-wider" required />
 
           <span class="font-bold whitespace-nowrap ml-2">Location:</span>
-          <input list="pghLocations" id="location" name="location" class="line-input w-[1.5in]" placeholder="Ward / Unit / ER" required />
+          <input list="pghLocations" id="location" name="location" class="line-input w-[1.5in]" required />
           <span class="font-bold whitespace-nowrap ml-2">Attending MD&amp; Contact no:</span>
-          <input type="text" id="attendingMD" name="attendingMD" class="line-input flex-1 min-w-[140px]" placeholder="Dr. Name / Mobile No." required />
+          <input type="text" id="attendingMD" name="attendingMD" class="line-input flex-1 min-w-[140px]" required />
         </div>
 
         <!-- Row 3: Diagnosis -->
         <div class="flex items-end gap-1.5">
           <span class="font-bold whitespace-nowrap">Diagnosis:</span>
-          <input type="text" id="diagnosis" name="diagnosis" class="line-input flex-1" placeholder="Primary working / admitting diagnosis" required />
+          <input type="text" id="diagnosis" name="diagnosis" class="line-input flex-1" required />
         </div>
       </div>
 
@@ -416,7 +504,7 @@
           <div class="flex flex-nowrap items-end gap-x-1">
             <span class="font-bold whitespace-nowrap">Patient’s Blood Type:</span>
             <select id="bloodType" name="bloodType" class="line-select w-[42px]">
-              <option value="">--</option>
+              <option value=""></option>
               <option value="A">A</option>
               <option value="B">B</option>
               <option value="AB">AB</option>
@@ -424,7 +512,7 @@
             </select>
             <span class="ml-1">Rh</span>
             <select id="rhFactor" name="rhFactor" class="line-select w-[46px]">
-              <option value="">--</option>
+              <option value=""></option>
               <option value="+">(+)</option>
               <option value="-">(-)</option>
             </select>
@@ -436,7 +524,7 @@
             <span class="whitespace-nowrap">Most recent transfusion?</span>
             <input type="number" id="recentTransUnits" min="0" class="line-input w-[26px] text-center" />
             <span class="whitespace-nowrap">units of</span>
-            <input type="text" id="recentTransProduct" class="line-input w-[46px]" placeholder="PRBC" />
+            <input type="text" id="recentTransProduct" class="line-input w-[46px]" />
             <span>on</span>
             <input type="date" id="recentTransDate" name="recentTransDate" class="line-input w-[84px]" />
             <span>at</span>
@@ -462,38 +550,6 @@
           <div class="flex items-end gap-1">
             <span class="font-bold whitespace-nowrap">Date of Lab Results:</span>
             <input type="date" id="labDate" name="labDate" class="line-input flex-1 min-w-[88px]" />
-          </div>
-
-          <div class="flex flex-wrap items-end gap-x-1 gap-y-1">
-            <span>Most recent transfusion?</span>
-            <input type="number" id="recentTransUnits" min="0" class="line-input w-[34px] text-center" />
-            <span>units of</span>
-            <input type="text" id="recentTransProduct" class="line-input w-[68px]" placeholder="PRBC/PC" />
-            <span>on</span>
-            <input type="date" id="recentTransDate" name="recentTransDate" class="line-input w-[100px]" />
-            <span>at</span>
-            <input type="text" id="recentTransPlace" class="line-input flex-1 min-w-[56px]" />
-          </div>
-
-          <div class="flex flex-wrap items-center gap-x-1.5 gap-y-1">
-            <span>Previous Transfusion Reactions?</span>
-            <label class="inline-flex items-center cursor-pointer">
-              <input type="checkbox" id="rxYes" name="rxYes" class="form-cb" />
-              <span>Yes (specify)</span>
-            </label>
-            <input type="text" id="rxSpecify" name="rxSpecify" class="line-input flex-1 min-w-[85px]" />
-            <label class="inline-flex items-center cursor-pointer ml-1">
-              <input type="checkbox" id="rxNo" name="rxNo" class="form-cb" />
-              <span>No.</span>
-            </label>
-          </div>
-        </div>
-
-        <!-- Right Column: Lab Results -->
-        <div class="col-span-5 space-y-1">
-          <div class="flex items-end gap-1">
-            <span class="font-bold whitespace-nowrap">Date of Lab Results:</span>
-            <input type="date" id="labDate" name="labDate" class="line-input flex-1 min-w-[100px]" />
           </div>
           <div class="flex items-end gap-1">
             <span>Hb</span>
@@ -877,7 +933,7 @@
           <div>
             <div class="flex items-end gap-1.5">
               <span class="font-bold whitespace-nowrap">Accomplished by:</span>
-              <input type="text" id="accomplishedBy" class="line-input flex-1" placeholder="Printed Name of RIC/MD" required />
+              <input type="text" id="accomplishedBy" class="line-input flex-1" required />
             </div>
             <div class="text-center text-[9.8px] mt-0.5 pl-24">Signature over printed name of RIC/MD</div>
           </div>
@@ -885,7 +941,7 @@
           <div>
             <div class="flex items-end gap-1.5">
               <span class="font-bold whitespace-nowrap">Favorably Endorsed:</span>
-              <input type="text" id="endorsedBy" class="line-input flex-1" placeholder="Printed Name of Chief/Senior Resident" />
+              <input type="text" id="endorsedBy" class="line-input flex-1" />
             </div>
             <div class="text-center text-[9.8px] mt-0.5 pl-24">Chief Resident/Senior Resident</div>
           </div>
@@ -896,7 +952,7 @@
           <div class="flex items-end gap-1.5">
             <span class="font-bold whitespace-nowrap">Year level:</span>
             <select id="yearLevel" class="line-select w-[210px]">
-              <option value="">-- Select Year Level --</option>
+              <option value=""></option>
               <option value="Medical Clerk">Medical Clerk</option>
               <option value="PGI (Intern)">PGI (Intern)</option>
               <option value="1st Year Resident">1st Year Resident</option>
@@ -917,7 +973,7 @@
           <div>
             <div class="flex items-end gap-1.5">
               <span class="font-bold whitespace-nowrap">Received by:</span>
-              <input type="text" id="receivedBy" class="line-input flex-1" placeholder="(For Blood Bank RMT)" />
+              <input type="text" id="receivedBy" class="line-input flex-1" />
             </div>
             <div class="text-center text-[9.8px] mt-0.5 pl-16">Signature over printed name of RMT</div>
           </div>
@@ -1199,13 +1255,26 @@
         updateAgeFromBirthdate();
         runLiveValidation(false);
       });
+      function syncEmptyDateStates() {
+        form.querySelectorAll('input[type="date"], input[type="time"], input[type="datetime-local"]').forEach(el => {
+          el.classList.toggle('is-empty', !el.value);
+        });
+      }
+
       form.querySelectorAll('input, select').forEach(el => {
-        el.addEventListener('input', () => runLiveValidation(false));
-        el.addEventListener('change', () => runLiveValidation(false));
+        el.addEventListener('input', () => {
+          syncEmptyDateStates();
+          runLiveValidation(false);
+        });
+        el.addEventListener('change', () => {
+          syncEmptyDateStates();
+          runLiveValidation(false);
+        });
       });
 
       // Validate & Print / Export PDF
       document.getElementById('btnPrint').addEventListener('click', () => {
+        syncEmptyDateStates();
         const errors = runLiveValidation(true);
         if (errors.length > 0) {
           showToast(`Please fix ${errors.length} validation error(s) before printing.`, true);
@@ -1219,6 +1288,7 @@
         form.reset();
         computedAgeEl.value = '';
         setCurrentDateTime();
+        syncEmptyDateStates();
         validationPanel.classList.add('hidden');
         runLiveValidation(false);
         showToast('Form cleared.');
@@ -1226,6 +1296,7 @@
 
       // Initialize
       setCurrentDateTime();
+      syncEmptyDateStates();
       runLiveValidation(false);
     })();
   </script>
