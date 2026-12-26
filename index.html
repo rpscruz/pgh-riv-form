@@ -41,12 +41,12 @@
       min-height: var(--paper-min-height);
       margin: 20px auto 40px auto;
       background: #ffffff;
-      padding: 0.34in 0.46in 0.32in 0.46in;
+      padding: 0.36in 0.44in 0.32in 0.44in;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.14);
       border-radius: 4px;
       font-family: 'Times New Roman', 'Liberation Serif', Georgia, serif;
-      font-size: 10.5px;
-      line-height: 1.22;
+      font-size: 11px;
+      line-height: 1.26;
       color: #000000;
       position: relative;
       display: flex;
@@ -57,7 +57,7 @@
     .line-input,
     .line-select {
       font-family: 'Times New Roman', 'Liberation Serif', Georgia, serif;
-      font-size: 10.5px;
+      font-size: 11px;
       font-weight: 400;
       color: #000000;
       background: transparent;
@@ -87,17 +87,47 @@
 
     /* Hide native mm/dd/yyyy and --:-- text when date/time inputs are empty */
     input[type="date"].is-empty:not(:focus)::-webkit-datetime-edit,
+    input[type="date"].is-empty:not(:focus)::-webkit-datetime-edit-fields-wrapper,
+    input[type="date"].is-empty:not(:focus)::-webkit-datetime-edit-text,
+    input[type="date"].is-empty:not(:focus)::-webkit-datetime-edit-month-field,
+    input[type="date"].is-empty:not(:focus)::-webkit-datetime-edit-day-field,
+    input[type="date"].is-empty:not(:focus)::-webkit-datetime-edit-year-field,
     input[type="time"].is-empty:not(:focus)::-webkit-datetime-edit,
-    input[type="datetime-local"].is-empty:not(:focus)::-webkit-datetime-edit {
-      color: transparent;
+    input[type="time"].is-empty:not(:focus)::-webkit-datetime-edit-fields-wrapper,
+    input[type="time"].is-empty:not(:focus)::-webkit-datetime-edit-text,
+    input[type="time"].is-empty:not(:focus)::-webkit-datetime-edit-hour-field,
+    input[type="time"].is-empty:not(:focus)::-webkit-datetime-edit-minute-field,
+    input[type="time"].is-empty:not(:focus)::-webkit-datetime-edit-ampm-field,
+    input[type="datetime-local"].is-empty:not(:focus)::-webkit-datetime-edit,
+    input[type="datetime-local"].is-empty:not(:focus)::-webkit-datetime-edit-fields-wrapper,
+    input[type="datetime-local"].is-empty:not(:focus)::-webkit-datetime-edit-text {
+      color: transparent !important;
+    }
+
+    /* Print-only blank slash replacement so mm/dd/yyyy and calendar icon never print */
+    .print-empty-date {
+      display: none;
     }
 
     /* Ensure date/time slash placeholders don't show on print when empty */
     @media print {
-      input[type="date"].is-empty::-webkit-datetime-edit,
-      input[type="time"].is-empty::-webkit-datetime-edit,
-      input[type="datetime-local"].is-empty::-webkit-datetime-edit {
-        color: transparent !important;
+      input[type="date"].is-empty,
+      input[type="time"].is-empty,
+      input[type="datetime-local"].is-empty {
+        display: none !important;
+      }
+
+      .print-empty-date.is-visible-print {
+        display: inline-block !important;
+        font-family: 'Times New Roman', 'Liberation Serif', Georgia, serif !important;
+        font-size: 10px !important;
+        color: #000000 !important;
+        border-bottom: 1px solid #000000 !important;
+        text-align: center !important;
+        white-space: pre !important;
+        line-height: 1.2 !important;
+        padding: 0 2px !important;
+        background: transparent !important;
       }
     }
 
@@ -139,29 +169,29 @@
       display: flex;
       align-items: flex-start;
       gap: 2px;
-      margin-bottom: 1.5px;
+      margin-bottom: 2px;
     }
 
     .cb-row label {
       cursor: pointer;
-      line-height: 1.22;
+      line-height: 1.25;
     }
 
     .cb-row input[type="checkbox"] {
-      margin-top: 1.5px;
+      margin-top: 2px;
     }
 
     /* Banner lines */
     .banner-title {
       font-family: 'Times New Roman', 'Liberation Serif', Georgia, serif;
       font-weight: 700;
-      font-size: 14.5px;
-      letter-spacing: 0.22em;
+      font-size: 15px;
+      letter-spacing: 0.24em;
       text-align: center;
       border-top: 1.75px solid #000;
       border-bottom: 1.75px solid #000;
-      padding: 4px 0 3px 0;
-      margin: 6px 0 5px 0;
+      padding: 4.5px 0 4px 0;
+      margin: 7px 0 5px 0;
       text-transform: uppercase;
     }
 
@@ -214,15 +244,15 @@
       .form-sheet {
         width: 7.66in !important;
         max-width: 100% !important;
-        height: 10.4in !important;
+        height: 10.42in !important;
         min-height: 0 !important;
         margin: 0 auto !important;
         padding: 0 !important;
         box-shadow: none !important;
         border-radius: 0 !important;
         font-family: 'Times New Roman', 'Liberation Serif', Georgia, serif !important;
-        font-size: 10.2px !important;
-        line-height: 1.2 !important;
+        font-size: 10.6px !important;
+        line-height: 1.24 !important;
         display: flex !important;
         flex-direction: column !important;
         justify-content: space-between !important;
@@ -235,75 +265,114 @@
 
       /* Keep logo proportions faithful to the scanned form */
       .form-sheet img {
-        max-height: 58px !important;
+        max-height: 60px !important;
         width: auto !important;
       }
 
       .form-sheet .mb-5 {
-        margin-bottom: 0.45rem !important;
+        margin-bottom: 0.55rem !important;
       }
 
       .form-sheet .mb-3 {
-        margin-bottom: 0.4rem !important;
+        margin-bottom: 0.5rem !important;
       }
 
       .form-sheet .mb-2\.5 {
-        margin-bottom: 0.3rem !important;
+        margin-bottom: 0.35rem !important;
       }
 
       .form-sheet .space-y-5 > :not([hidden]) ~ :not([hidden]) {
-        margin-top: 0.85rem !important;
+        margin-top: 0.95rem !important;
       }
 
       .form-sheet .space-y-4 > :not([hidden]) ~ :not([hidden]) {
-        margin-top: 0.65rem !important;
+        margin-top: 0.78rem !important;
       }
 
       .form-sheet .space-y-1\.5 > :not([hidden]) ~ :not([hidden]) {
-        margin-top: 0.25rem !important;
+        margin-top: 0.3rem !important;
       }
 
       .form-sheet .cb-row {
-        margin-bottom: 1.5px !important;
+        margin-bottom: 1.75px !important;
       }
 
       .form-sheet .cb-row label {
-        line-height: 1.2 !important;
+        line-height: 1.23 !important;
       }
 
       .form-sheet .pt-4 {
-        padding-top: 0.5rem !important;
+        padding-top: 0.6rem !important;
       }
 
       .banner-title {
-        font-size: 14px !important;
-        letter-spacing: 0.22em !important;
-        padding: 3.5px 0 3px 0 !important;
-        margin: 5px 0 4px 0 !important;
+        font-size: 14.5px !important;
+        letter-spacing: 0.24em !important;
+        padding: 4px 0 3.5px 0 !important;
+        margin: 6px 0 4.5px 0 !important;
       }
 
       .line-input,
       .line-select {
         font-family: 'Times New Roman', 'Liberation Serif', Georgia, serif !important;
-        font-size: 10px !important;
+        font-size: 10.5px !important;
         padding-bottom: 0 !important;
         background: transparent !important;
+        background-image: none !important;
         border-bottom: 1px solid #000 !important;
-        -webkit-appearance: none;
-        appearance: none;
+        box-shadow: none !important;
+        outline: none !important;
+        -webkit-appearance: none !important;
+        -moz-appearance: none !important;
+        appearance: none !important;
         color: #000 !important;
       }
+
+      .line-input:focus,
+      .line-select:focus {
+        background: transparent !important;
+        border-bottom: 1px solid #000 !important;
+        outline: none !important;
+        box-shadow: none !important;
+      }
+
+      /* Remove text selection highlight in print/PDF */
+      *::selection {
+        background: transparent !important;
+        color: inherit !important;
+      }
+
       .line-input::placeholder,
       #computedAge::placeholder {
         color: transparent !important;
       }
 
-      /* Hide native date/time calendar icons when printing */
+      /* Hide native dropdown arrows, datalist indicators, clear buttons, and spinners */
+      select::-ms-expand {
+        display: none !important;
+      }
+
+      input::-webkit-calendar-picker-indicator,
+      input::-webkit-list-button,
+      input::-webkit-clear-button,
+      input::-webkit-inner-spin-button,
+      input::-webkit-outer-spin-button,
       input[type="date"]::-webkit-calendar-picker-indicator,
       input[type="time"]::-webkit-calendar-picker-indicator,
       input[type="datetime-local"]::-webkit-calendar-picker-indicator {
         display: none !important;
-        -webkit-appearance: none;
+        opacity: 0 !important;
+        visibility: hidden !important;
+        width: 0 !important;
+        height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        -webkit-appearance: none !important;
+        appearance: none !important;
+      }
+
+      input[type="number"] {
+        -moz-appearance: textfield !important;
       }
 
       .line-input.invalid,
@@ -1257,27 +1326,43 @@
       });
       function syncEmptyDateStates() {
         form.querySelectorAll('input[type="date"], input[type="time"], input[type="datetime-local"]').forEach(el => {
-          el.classList.toggle('is-empty', !el.value);
+          const isEmpty = !el.value;
+          el.classList.toggle('is-empty', isEmpty);
+
+          // Ensure a print-only replacement span exists right after each date/time input
+          let placeholderSpan = el.nextElementSibling;
+          if (!placeholderSpan || !placeholderSpan.classList.contains('print-empty-date')) {
+            placeholderSpan = document.createElement('span');
+            placeholderSpan.className = 'print-empty-date ' + el.className.replace(/\b(is-empty|invalid|valid-ok|line-input)\b/g, '').trim();
+            placeholderSpan.setAttribute('aria-hidden', 'true');
+            if (el.type === 'time') {
+              placeholderSpan.textContent = '  :  ';
+            } else {
+              placeholderSpan.textContent = '  /  /    ';
+            }
+            el.insertAdjacentElement('afterend', placeholderSpan);
+          }
+          placeholderSpan.classList.toggle('is-visible-print', isEmpty);
         });
       }
 
-      form.querySelectorAll('input, select').forEach(el => {
-        el.addEventListener('input', () => {
-          syncEmptyDateStates();
-          runLiveValidation(false);
-        });
-        el.addEventListener('change', () => {
-          syncEmptyDateStates();
-          runLiveValidation(false);
-        });
+      window.addEventListener('beforeprint', syncEmptyDateStates);
+
+      form.addEventListener('input', () => {
+        syncEmptyDateStates();
+        runLiveValidation(false);
+      });
+      form.addEventListener('change', () => {
+        syncEmptyDateStates();
+        runLiveValidation(false);
       });
 
-      // Validate & Print / Export PDF
+      // Validate & Print / Export to PDF
       document.getElementById('btnPrint').addEventListener('click', () => {
         syncEmptyDateStates();
         const errors = runLiveValidation(true);
         if (errors.length > 0) {
-          showToast(`Please fix ${errors.length} validation error(s) before printing.`, true);
+          showToast(`Please fix ${errors.length} validation issue${errors.length > 1 ? 's' : ''} before printing.`, true);
           return;
         }
         window.print();
